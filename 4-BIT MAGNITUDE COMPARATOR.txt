@@ -1,0 +1,89 @@
+RTL CODE FOR 4-BIT MAGNITUDE COMPARATOR 
+
+
+module comparator_4bit (
+    input  [3:0] a,
+    input  [3:0] b,
+    output reg greater,
+    output reg lower,
+    output reg equal
+);
+
+  always @(*) begin 
+    
+    if(a==b) begin
+      
+	greater=1'b0;
+     lower=1'b0;
+      equal=1'b1;
+      
+    end
+    
+    else if(a>b) begin 
+      
+      greater=1'b1;
+      lower=1'b0;
+      equal=1'b0;
+      
+    end
+    
+    else begin 
+      
+   	greater=1'b0;
+     lower=1'b1;
+      equal=1'b0;
+      
+    end
+end
+
+endmodule
+
+
+TESTBENCH VERIFICATION 
+
+
+module tb_comparator_4bit;
+
+    reg [3:0] a, b;
+    wire greater, lower, equal;
+
+    // DUT (Design Under Test)
+    comparator_4bit uut (
+      .a(a),
+        .b(b),
+        .greater(greater),
+        .lower(lower),
+        .equal(equal)
+    );
+
+    initial begin
+
+        $monitor("Time=%0t | A=%b B=%b | Greater=%b Lower=%b Equal=%b",
+                  $time, a, b, greater, lower, equal);
+
+        // Test 1: A > B
+        a = 4'b1010;
+        b = 4'b0110;
+        #10;
+
+        // Test 2: A < B
+        a = 4'b0011;
+        b = 4'b1000;
+        #10;
+
+        // Test 3: A == B
+        a = 4'b1100;
+        b = 4'b1100;
+        #10;
+
+        // Test 4: Maximum and minimum
+        a = 4'b1111;
+        b = 4'b0000;
+        #10;
+
+        $finish;
+
+    end
+
+endmodule
+
